@@ -1,0 +1,318 @@
+{
+  "$description": "DTCG 2025.10 Design Tokens for The Rocket Design — Fluted Violet Canopy & Crisp Card UI derived directly from logo.png (#7608c4 & #b9dd1d) with SF UI typography.",
+  "color": {
+    "$type": "color",
+    "primitive": {
+      "paper": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.999, 0.001, 280],
+            "hex": "#ffffff"
+          },
+          "$description": "Crisp elevated card surface"
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.968, 0.008, 280],
+            "hex": "#f4f5fa"
+          },
+          "$description": "Cool airy studio canvas below dark hero canopy"
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.938, 0.015, 285],
+            "hex": "#eaeaf4"
+          },
+          "$description": "Inset control and soft neutral pill surface"
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.892, 0.016, 285],
+            "hex": "#dcdde9"
+          },
+          "$description": "Subtle card border hairline"
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.76, 0.022, 285],
+            "hex": "#b4b6ca"
+          },
+          "$description": "Hover border and structural divider"
+        }
+      },
+      "ink": {
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.18, 0.032, 288],
+            "hex": "#131126"
+          },
+          "$description": "Deep violet-tinted charcoal ink (~16.5:1 on canvas)"
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.39, 0.026, 285],
+            "hex": "#43445a"
+          },
+          "$description": "Secondary reading copy (~8.7:1 on canvas)"
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.465, 0.028, 285],
+            "hex": "#575870"
+          },
+          "$description": "Muted metadata copy (~6.3:1 on canvas, >= 4.5:1 WCAG AA)"
+        }
+      },
+      "obsidian": {
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.145, 0.055, 296],
+            "hex": "#0c041e"
+          },
+          "$description": "Nocturnal deep violet canopy base derived from logo #7608c4"
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.215, 0.095, 298],
+            "hex": "#1a0742"
+          },
+          "$description": "Hero mid-tone violet fluted canopy surface"
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.34, 0.145, 300],
+            "hex": "#3b0c82"
+          },
+          "$description": "Deep luminous violet border and frosted glass outline"
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.855, 0.025, 295],
+            "hex": "#d2cde6"
+          },
+          "$description": "Secondary ink on nocturnal violet canopy (>= 10:1)"
+        },
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.985, 0.006, 295],
+            "hex": "#faf9ff"
+          },
+          "$description": "Primary crisp white ink on nocturnal violet canopy"
+        }
+      },
+      "violet": {
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.54, 0.24, 300],
+            "hex": "#8a2be2"
+          },
+          "$description": "Luminous accent highlight on dark fluted canopy"
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.465, 0.255, 300],
+            "hex": "#7608c4"
+          },
+          "$description": "Exact primary brand purple extracted from public/assets/logo.png"
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.39, 0.22, 300],
+            "hex": "#5c059c"
+          },
+          "$description": "Pressed/hover primary brand purple"
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.945, 0.036, 300],
+            "hex": "#f2e7fe"
+          },
+          "$description": "Soft tinted violet badge and icon tile fill on white cards"
+        }
+      },
+      "lime": {
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.845, 0.205, 118],
+            "hex": "#b9dd1d"
+          },
+          "$description": "Exact brand signal lime extracted from public/assets/logo.png (for dark violet surfaces)"
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.55, 0.145, 122],
+            "hex": "#587200"
+          },
+          "$description": "Dark accessible lime text on light surfaces (>= 5:1)"
+        }
+      },
+      "crimson": {
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.49, 0.19, 25],
+            "hex": "#b42318"
+          },
+          "$description": "Accessible form error ink (>= 5.8:1)"
+        }
+      }
+    },
+    "semantic": {
+      "bg-canvas": {
+        "$value": "{color.primitive.paper.100}",
+        "$description": "Primary light section canvas"
+      },
+      "surface-card": {
+        "$value": "{color.primitive.paper.50}",
+        "$description": "Primary pure white card surface"
+      },
+      "surface-elevated": {
+        "$value": "{color.primitive.paper.200}",
+        "$description": "Soft inset control surface"
+      },
+      "border-subtle": {
+        "$value": "{color.primitive.paper.300}",
+        "$description": "Default card hairline border"
+      },
+      "border-strong": {
+        "$value": "{color.primitive.paper.400}",
+        "$description": "Hover border and structural divider"
+      },
+      "text-primary": {
+        "$value": "{color.primitive.ink.950}",
+        "$description": "Primary heading and body ink on bg-canvas"
+      },
+      "text-secondary": {
+        "$value": "{color.primitive.ink.700}",
+        "$description": "Secondary body ink on bg-canvas"
+      },
+      "text-muted": {
+        "$value": "{color.primitive.ink.600}",
+        "$description": "Muted captions and labels on bg-canvas (>= 4.5:1)"
+      },
+      "action-primary": {
+        "$value": "{color.primitive.violet.600}",
+        "$description": "Exact logo purple #7608c4 primary pill & featured card fill"
+      },
+      "action-primary-hover": {
+        "$value": "{color.primitive.violet.700}",
+        "$description": "Hover primary pill fill"
+      },
+      "action-primary-text": {
+        "$value": "{color.primitive.paper.50}",
+        "$description": "Crisp white text on #7608c4 (~7.6:1 contrast)"
+      },
+      "focus-ring": {
+        "$value": "{color.primitive.violet.600}",
+        "$description": "WCAG 2.2 focus indicator ring (>= 2px, >= 3:1)"
+      },
+      "status-error": {
+        "$value": "{color.primitive.crimson.600}",
+        "$description": "Accessible validation error text"
+      }
+    }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "display": {
+      "$value": ["SF UI Display", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "ui-sans-serif", "sans-serif"],
+      "$description": "Apple SF UI Display typeface"
+    },
+    "serif": {
+      "$value": ["SF UI Display", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "ui-sans-serif", "sans-serif"],
+      "$description": "SF UI Display emphasis voice"
+    },
+    "sans": {
+      "$value": ["SF UI Text", "SF Pro Text", "-apple-system", "BlinkMacSystemFont", "ui-sans-serif", "sans-serif"],
+      "$description": "Apple SF UI Text body typeface"
+    },
+    "mono": {
+      "$value": ["SF UI Text", "SF Pro Text", "-apple-system", "BlinkMacSystemFont", "ui-sans-serif", "sans-serif"],
+      "$description": "Unified SF UI Text stack for labels and numeric specs (zero monospace)"
+    }
+  },
+  "fontSize": {
+    "$type": "dimension",
+    "phi-neg": {
+      "$value": { "value": 13, "unit": "px" },
+      "$description": "Compact UI control and caption label size"
+    },
+    "phi-0": {
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "Golden Ratio base body size (16px, phi^0)"
+    },
+    "phi-half": {
+      "$value": { "value": 20.35, "unit": "px" },
+      "$description": "Golden Ratio harmonic step (16 * sqrt(1.618) = 20.35px) for subtitles & card H3"
+    },
+    "phi-1": {
+      "$value": { "value": 25.89, "unit": "px" },
+      "$description": "Golden Ratio step 1 (16 * 1.618 = 25.89px) for featured titles & subheadings"
+    },
+    "phi-2": {
+      "$value": { "value": 41.89, "unit": "px" },
+      "$description": "Golden Ratio step 2 (16 * 1.618^2 = 41.89px) for section H2 titles"
+    },
+    "phi-3": {
+      "$value": { "value": 67.77, "unit": "px" },
+      "$description": "Golden Ratio step 3 (16 * 1.618^3 = 67.77px) for hero H1 display title"
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "tap-min": {
+      "$value": { "value": 24, "unit": "px" },
+      "$description": "WCAG 2.2 SC 2.5.8 minimum interactive target floor"
+    },
+    "tap-touch": {
+      "$value": { "value": 44, "unit": "px" },
+      "$description": "Preferred mobile touch target size"
+    },
+    "nav-height": {
+      "$value": { "value": 76, "unit": "px" },
+      "$description": "Sticky header height synchronized with scroll-padding-top"
+    },
+    "stage-max": {
+      "$value": { "value": 1220, "unit": "px" },
+      "$description": "Primary content grid max-width"
+    },
+    "wide-max": {
+      "$value": { "value": 1340, "unit": "px" },
+      "$description": "Hero and topbar container max-width"
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "micro-fast": {
+      "$value": { "value": 150, "unit": "ms" },
+      "$description": "Crisp control feedback duration"
+    },
+    "micro-base": {
+      "$value": { "value": 240, "unit": "ms" },
+      "$description": "Standard card hover and pill transition"
+    },
+    "reveal-enter": {
+      "$value": { "value": 300, "unit": "ms" },
+      "$description": "Entrance reveal ceiling"
+    }
+  }
+}

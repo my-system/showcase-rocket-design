@@ -1,9 +1,7 @@
 import React from "react";
-import {
-  formatDurationSeconds,
-  formatTimecode,
-  type ChapterMarker,
-} from "../utils/timeline";
+import { ArrowRight } from "lucide-react";
+import { MotionReveal } from "./MotionReveal";
+import type { ChapterMarker } from "../utils/timeline";
 
 type ChapterRailProps = {
   chapters: ChapterMarker[];
@@ -18,72 +16,78 @@ export const ChapterRail: React.FC<ChapterRailProps> = ({
   chapters,
   activeChapterId,
   isPlaying,
-  fps,
   compositionName,
   onJumpToFrame,
 }) => {
   return (
-    <section id="scenes" aria-labelledby="scenes-heading" className="mt-12">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between border-b border-line pb-4">
-        <div>
-          <h2
-            id="scenes-heading"
-            className="font-display text-2xl font-bold tracking-tight text-ink"
-          >
-            Scene Breakdown
-          </h2>
-          <p className="mt-1 text-sm text-ink-secondary">
-            Jump directly to any beat-locked chapter in {compositionName}.
-          </p>
-        </div>
-        <div className="text-xs font-mono tabular-nums text-ink-muted">
-          {chapters.length} chapters
-        </div>
-      </div>
+    <section id="scenes" aria-labelledby="scenes-heading" className="mt-24">
+      <MotionReveal className="mx-auto max-w-2xl text-center">
+        <span className="inline-flex items-center rounded-full bg-violet-soft px-4 py-1 text-xs font-semibold text-violet">
+          Showreel Chapters
+        </span>
+        <h2
+          id="scenes-heading"
+          className="type-section-title mt-4 text-ink"
+        >
+          Jump To Any Scene
+        </h2>
+        <p className="type-section-subtitle mt-3 text-ink-secondary">
+          Explore all {chapters.length} moments inside {compositionName}. Click any card to scroll straight to the stage and play that chapter.
+        </p>
+      </MotionReveal>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {chapters.map((chapter) => {
+      <div className="cue-cards-grid mt-10">
+        {chapters.map((chapter, idx) => {
           const isActive = chapter.id === activeChapterId;
           return (
-            <button
-              key={chapter.id}
-              type="button"
-              onClick={() => onJumpToFrame(chapter.from)}
-              aria-current={isActive ? "step" : undefined}
-              className={`group flex flex-col justify-between rounded-xl border p-5 text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${
-                isActive
-                  ? "border-violet bg-paper-card shadow-[0_12px_28px_-16px_rgba(96,20,196,0.28)]"
-                  : "border-line bg-paper-card hover:border-line-strong"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs font-mono tabular-nums text-ink-muted">
-                  <span className={isActive ? "font-semibold text-violet" : "text-ink-muted"}>
-                    {chapter.code} · {chapter.surface}
-                  </span>
-                  <span>
-                    {formatTimecode(chapter.from, fps)} ({formatDurationSeconds(chapter.duration, fps)})
-                  </span>
+            <MotionReveal key={chapter.id} delay={(idx % 3) * 0.05}>
+              <button
+                type="button"
+                onClick={() => onJumpToFrame(chapter.from)}
+                aria-current={isActive ? "step" : undefined}
+                className={`group flex h-full w-full min-w-0 cursor-pointer flex-col justify-between rounded-2xl p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${
+                  isActive
+                    ? "bg-violet text-obsidian-ink shadow-active-card"
+                    : "border border-line/80 bg-paper-card text-ink shadow-card hover:border-violet/40"
+                }`}
+              >
+                <div>
+                  <h3
+                    className={`type-card-title ${
+                      isActive
+                        ? "text-obsidian-ink"
+                        : "text-ink group-hover:text-violet"
+                    }`}
+                  >
+                    {chapter.title}
+                  </h3>
+
+                  <p
+                    className={`type-caption mt-2 ${
+                      isActive ? "text-obsidian-muted" : "text-ink-secondary"
+                    }`}
+                  >
+                    {chapter.description}
+                  </p>
                 </div>
 
-                <h3 className="mt-2.5 font-display text-base font-bold tracking-tight text-ink group-hover:text-violet transition-colors">
-                  {chapter.title}
-                </h3>
-
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                  {chapter.description}
-                </p>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-3 text-xs font-mono tabular-nums text-ink-muted">
-                <span>
-                  Frames {chapter.from}–{chapter.from + chapter.duration - 1}
-                </span>
-                <span className={isActive ? "font-semibold text-violet" : "group-hover:text-ink"}>
-                  {isActive ? (isPlaying ? "Playing" : "Current") : "Jump →"}
-                </span>
-              </div>
-            </button>
+                <div
+                  className={`mt-5 flex items-center justify-start border-t pt-3.5 text-xs font-semibold ${
+                    isActive
+                      ? "border-obsidian-ink/15 text-obsidian-ink"
+                      : "border-line text-ink-muted group-hover:text-violet"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                    {isActive ? (isPlaying ? "Playing now" : "Current scene") : "Jump to scene"}
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+              </button>
+            </MotionReveal>
           );
         })}
       </div>

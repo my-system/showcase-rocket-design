@@ -1,0 +1,95 @@
+/* Compiled from design/tokens/design-tokens.json (DTCG 2025.10 OKLCH)
+ * Palette derived directly from public/assets/logo.png (#7608c4 & #b9dd1d) + SF UI typography.
+ */
+
+:root {
+  --font-display-stack: "SF UI Display", "SF Pro Display", -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
+  --font-serif-stack: "SF UI Display", "SF Pro Display", -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
+  --font-sans-stack: "SF UI Text", "SF Pro Text", -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
+  --font-mono-stack: "SF UI Text", "SF Pro Text", -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
+
+  /* Golden Ratio (phi = 1.618) Modular Type Scale rooted at 16px */
+  --font-size-phi-neg: 0.8125rem;
+  --font-size-phi-0: 1rem;
+  --font-size-phi-half: 1.272rem;
+  --font-size-phi-1: clamp(1.375rem, 1.2vw + 1rem, 1.618rem);
+  --font-size-phi-2: clamp(1.85rem, 2.3vw + 0.95rem, 2.618rem);
+  --font-size-phi-3: clamp(2.618rem, 4.2vw + 1rem, 4.236rem);
+  --leading-phi: 1.618;
+
+  --token-paper: oklch(0.968 0.008 280);
+  --token-paper-card: oklch(0.999 0.001 280);
+  --token-paper-elevated: oklch(0.938 0.015 285);
+  --token-line: oklch(0.892 0.016 285);
+  --token-line-strong: oklch(0.76 0.022 285);
+
+  --token-ink: oklch(0.18 0.032 288);
+  --token-ink-secondary: oklch(0.39 0.026 285);
+  --token-ink-muted: oklch(0.465 0.028 285);
+
+  --token-obsidian: oklch(0.145 0.055 296);
+  --token-obsidian-surface: oklch(0.215 0.095 298);
+  --token-obsidian-line: oklch(0.34 0.145 300);
+  --token-obsidian-muted: oklch(0.855 0.025 295);
+  --token-obsidian-ink: oklch(0.985 0.006 295);
+
+  --token-violet-glow: oklch(0.54 0.24 300);
+  --token-violet: oklch(0.465 0.255 300);
+  --token-violet-hover: oklch(0.39 0.22 300);
+  --token-violet-soft: oklch(0.945 0.036 300);
+  --token-lime: oklch(0.845 0.205 118);
+  --token-lime-dark: oklch(0.55 0.145 122);
+  --token-crimson: oklch(0.49 0.19 25);
+
+  --spacing-tap-min: 24px;
+  --spacing-tap-touch: 44px;
+  --spacing-nav-height: 76px;
+  --spacing-stage-max: 1220px;
+  --spacing-wide-max: 1340px;
+
+  --duration-micro-fast: 150ms;
+  --duration-micro-base: 240ms;
+  --duration-reveal-enter: 300ms;
+
+  --shadow-stage: 0 32px 80px -24px color-mix(in oklch, var(--token-obsidian) 65%, transparent);
+  --shadow-card: 0 10px 30px -18px color-mix(in oklch, var(--token-ink) 14%, transparent);
+  --shadow-active-card: 0 22px 44px -18px color-mix(in oklch, var(--token-violet) 48%, transparent);
+  --shadow-pill-glow: 0 12px 32px -10px color-mix(in oklch, var(--token-violet-glow) 60%, transparent);
+  --shadow-scrubber-thumb: 0 2px 6px color-mix(in oklch, var(--token-obsidian) 55%, transparent);
+}
+
+@theme inline {
+  --font-display: var(--font-display-stack);
+  --font-serif: var(--font-serif-stack);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+
+  --color-paper: var(--token-paper);
+  --color-paper-card: var(--token-paper-card);
+  --color-paper-elevated: var(--token-paper-elevated);
+  --color-line: var(--token-line);
+  --color-line-strong: var(--token-line-strong);
+
+  --color-ink: var(--token-ink);
+  --color-ink-secondary: var(--token-ink-secondary);
+  --color-ink-muted: var(--token-ink-muted);
+
+  --color-obsidian: var(--token-obsidian);
+  --color-obsidian-surface: var(--token-obsidian-surface);
+  --color-obsidian-line: var(--token-obsidian-line);
+  --color-obsidian-muted: var(--token-obsidian-muted);
+  --color-obsidian-ink: var(--token-obsidian-ink);
+
+  --color-violet-glow: var(--token-violet-glow);
+  --color-violet: var(--token-violet);
+  --color-violet-hover: var(--token-violet-hover);
+  --color-violet-soft: var(--token-violet-soft);
+  --color-lime: var(--token-lime);
+  --color-lime-dark: var(--token-lime-dark);
+  --color-crimson: var(--token-crimson);
+
+  --shadow-stage: var(--shadow-stage);
+  --shadow-card: var(--shadow-card);
+  --shadow-active-card: var(--shadow-active-card);
+  --shadow-pill-glow: var(--shadow-pill-glow);
+}

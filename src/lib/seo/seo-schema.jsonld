@@ -1,0 +1,68 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://therocketdesign.com/#identity",
+      "name": "The Rocket Design",
+      "url": "https://therocketdesign.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://therocketdesign.com/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "ID",
+        "addressRegion": "Indonesia (Remote-Ready)"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+62-822-5970-9316",
+        "email": "hello@therocketdesign.com",
+        "availableLanguage": ["Indonesian", "English"]
+      },
+      "sameAs": [
+        "https://therocketdesign.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://therocketdesign.com/#website",
+      "url": "https://therocketdesign.com",
+      "name": "The Rocket Design — Showreel Studio",
+      "publisher": {
+        "@id": "https://therocketdesign.com/#identity"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://therocketdesign.com/#studio-pillars",
+      "name": "Decode, Shape, Build & Amplify — Multidisciplinary Digital Studio",
+      "provider": {
+        "@id": "https://therocketdesign.com/#identity"
+      },
+      "serviceType": [
+        "Data Visualization & Spatial BI",
+        "Brand Identity, Pitch Deck & Company Profile",
+        "Interactive Web & WebGL Engineering",
+        "3D Motion & Character Rig Reels"
+      ],
+      "areaServed": "ID"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://therocketdesign.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Showreel Studio",
+          "item": "https://therocketdesign.com/"
+        }
+      ]
+    }
+  ]
+}

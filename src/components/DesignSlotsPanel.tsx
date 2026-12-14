@@ -1,35 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
 import { ImagePlus, Play, RotateCcw, X } from "lucide-react";
+import { MotionReveal } from "./MotionReveal";
 import type { DesignSlotsInput } from "../remotion/compositions/RocketShowreel";
 
 type SlotKey = keyof DesignSlotsInput;
 
 type SlotDescriptor = {
   key: SlotKey;
-  index: string;
   label: string;
   spec: string;
   ratio: string;
 };
 
+const ALLOWED_MIME_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
+const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB
+
 const SLOT_ITEMS: SlotDescriptor[] = [
   {
     key: "brandIdentity",
-    index: "01",
     label: "Brand Identity",
     spec: "Logo System & Guidelines",
     ratio: "360 × 440",
   },
   {
     key: "pitchDeck",
-    index: "02",
     label: "Investor Pitch Deck",
     spec: "Master Slide System & Visual Story",
     ratio: "640 × 410",
   },
   {
     key: "companyProfile",
-    index: "03",
     label: "Company Profile",
     spec: "Editorial Print & Interactive PDF",
     ratio: "400 × 360",
@@ -51,11 +51,26 @@ export const DesignSlotsPanel: React.FC<DesignSlotsPanelProps> = ({
   onResetAll,
   onPreviewScene06,
 }) => {
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [dragSlot, setDragSlot] = useState<SlotKey | null>(null);
   const filledCount = Object.values(designSlots).filter(Boolean).length;
 
-  const handleFileChange = (key: SlotKey, event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const processFile = (key: SlotKey, file: File | undefined) => {
     if (!file) return;
+
+    if (!ALLOWED_MIME_TYPES.has(file.type)) {
+      setUploadError("Upload a PNG, JPG, or WebP image file.");
+      return;
+    }
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setUploadError(
+        "File exceeds the 8 MB browser preview limit. Compress the image and try again."
+      );
+      return;
+    }
+
+    setUploadError(null);
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
@@ -63,118 +78,148 @@ export const DesignSlotsPanel: React.FC<DesignSlotsPanelProps> = ({
       }
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleFileChange = (key: SlotKey, event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     event.target.value = "";
+    processFile(key, file);
+  };
+
+  const handleDrop = (key: SlotKey, event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setDragSlot(null);
+    const file = event.dataTransfer.files?.[0];
+    processFile(key, file);
   };
 
   return (
-    <section id="design-slots" aria-labelledby="slots-heading" className="mt-14">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-line pb-4">
-        <div>
-          <h2
-            id="slots-heading"
-            className="font-display text-2xl font-bold tracking-tight text-ink"
-          >
-            Scene 06 Modular Design Slots
-          </h2>
-          <p className="mt-1 text-sm text-ink-secondary">
-            Upload local PNG or JPG artwork to test live inside the 3D fanned artboards of chapter 02 Shape.
-          </p>
-        </div>
+    <section id="design-slots" aria-labelledby="slots-heading" className="mt-24">
+      <MotionReveal className="mx-auto max-w-2xl text-center">
+        <span className="inline-flex items-center rounded-full bg-violet-soft px-4 py-1 text-xs font-semibold text-violet">
+          Interactive Mockup Lab
+        </span>
+        <h2
+          id="slots-heading"
+          className="type-section-title mt-4 text-ink"
+        >
+          Preview Your Own Brand In Scene 06
+        </h2>
+        <p className="type-section-subtitle mt-3 text-ink-secondary">
+          Drag and drop PNG, JPG, or WebP files (max 8 MB) to inject your Brand Identity, Pitch Deck, or Company Profile directly into the live 3D showreel.
+        </p>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
+            onClick={onPreviewScene06}
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-violet px-6 text-xs font-semibold text-obsidian-ink shadow-pill-glow transition-colors hover:bg-violet-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+          >
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            Preview in Scene 06
+          </button>
+
           {filledCount > 0 && (
             <button
               type="button"
-              onClick={onResetAll}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-line bg-paper-card px-3.5 text-xs font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink cursor-pointer whitespace-nowrap shrink-0"
+              onClick={() => {
+                setUploadError(null);
+                onResetAll();
+              }}
+              className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper-card px-5 text-xs font-semibold text-ink-secondary transition-colors hover:border-violet hover:text-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset Blueprints
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={onPreviewScene06}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-xs font-semibold text-white transition-colors hover:bg-violet cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            Preview in Scene 06
-          </button>
         </div>
-      </div>
+      </MotionReveal>
 
-      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-        {SLOT_ITEMS.map((item) => {
+      {uploadError && (
+        <div
+          role="alert"
+          className="mx-auto mt-5 max-w-xl rounded-2xl border border-crimson/30 bg-paper-card px-4 py-3 text-center text-xs font-medium text-crimson"
+        >
+          {uploadError}
+        </div>
+      )}
+
+      <div className="editorial-slots-grid mt-10">
+        {SLOT_ITEMS.map((item, idx) => {
           const value = designSlots[item.key];
           const inputId = `slot-upload-${item.key}`;
+          const isDragging = dragSlot === item.key;
 
           return (
-            <div
-              key={item.key}
-              className="flex flex-col justify-between rounded-xl border border-line bg-paper-card p-5"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-ink-muted">
-                  <span>
-                    {item.index} · {item.ratio}
-                  </span>
-                  <span>{value ? "Custom Artwork" : "Swiss Blueprint"}</span>
+            <MotionReveal key={item.key} delay={idx * 0.06}>
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragSlot(item.key);
+                }}
+                onDragLeave={() => setDragSlot(null)}
+                onDrop={(e) => handleDrop(item.key, e)}
+                className={`flex h-full min-w-0 flex-col justify-between rounded-2xl border p-6 shadow-card transition-colors ${
+                  isDragging
+                    ? "border-violet bg-violet-soft/50"
+                    : "border-line/80 bg-paper-card"
+                }`}
+              >
+                <div className="min-w-0">
+                  <h3 className="type-card-title text-ink">{item.label}</h3>
+                  <p className="type-caption mt-1 text-ink-secondary">
+                    {item.spec}
+                  </p>
+
+                  <div className="blueprint-surface relative mt-4 aspect-video w-full overflow-hidden rounded-xl border border-line">
+                    {value ? (
+                      <>
+                        <img
+                          src={value}
+                          alt={`${item.label} custom artboard preview`}
+                          className="h-full w-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => onClearSlot(item.key)}
+                          aria-label={`Remove ${item.label} artwork`}
+                          className="absolute top-2 right-2 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-obsidian/90 text-obsidian-ink transition-colors hover:bg-obsidian focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                        >
+                          <X className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </>
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-4 text-center text-xs text-ink-muted">
+                        <span className="rounded-full border border-line bg-paper-card px-3 py-0.5 text-xs font-medium text-ink-secondary">
+                          {item.ratio}
+                        </span>
+                        <span>Drop artwork here or upload below</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                <h3 className="mt-2 font-display text-base font-bold text-ink">
-                  {item.label}
-                </h3>
-                <p className="mt-0.5 text-xs text-ink-secondary">{item.spec}</p>
-
-                <div className="mt-4 relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-line bg-paper">
-                  {value ? (
-                    <>
-                      <img
-                        src={value}
-                        alt={`${item.label} custom artboard preview`}
-                        className="h-full w-full object-cover"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => onClearSlot(item.key)}
-                        aria-label={`Remove ${item.label} artwork`}
-                        className="absolute top-2 right-2 inline-flex h-8 w-8 items-center justify-center rounded-md bg-ink/85 text-white hover:bg-ink cursor-pointer"
-                      >
-                        <X className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </>
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-center px-4 text-xs text-ink-muted">
-                      <span className="font-mono text-[11px] text-ink-secondary">
-                        Empty Artboard Slot
-                      </span>
-                      <span>Default architectural wireframe active</span>
-                    </div>
-                  )}
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById(inputId)?.click()}
+                    className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-paper px-4 text-xs font-semibold text-ink transition-colors hover:border-violet hover:bg-violet-soft hover:text-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                  >
+                    <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
+                    {value ? `Replace ${item.label}` : `Upload ${item.label}`}
+                  </button>
+                  <input
+                    id={inputId}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => handleFileChange(item.key, e)}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                 </div>
               </div>
-
-              <div className="mt-4">
-                <button
-                  type="button"
-                  onClick={() => document.getElementById(inputId)?.click()}
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line bg-paper px-4 text-xs font-semibold text-ink transition-colors hover:border-violet hover:text-violet cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
-                >
-                  <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
-                  {value ? `Replace ${item.label}` : `Upload ${item.label}`}
-                </button>
-                <input
-                  id={inputId}
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={(e) => handleFileChange(item.key, e)}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="hidden"
-                />
-              </div>
-            </div>
+            </MotionReveal>
           );
         })}
       </div>

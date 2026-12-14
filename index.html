@@ -3,22 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Rocket Design — Showreel Studio</title>
-    <meta name="description" content="Interactive 60fps Remotion animation showcase for The Rocket Design flagship showreel and motion highlight reel." />
-    <meta property="og:title" content="The Rocket Design — Showreel Studio" />
-    <meta property="og:description" content="Interactive 60fps Remotion animation showcase for The Rocket Design flagship showreel and motion highlight reel." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <title>The Rocket Design — 60fps Showreel &amp; Multidisciplinary Studio</title>
+    <meta
+      name="description"
+      content="Interactive 60fps Remotion Showreel Studio and selected works by The Rocket Design across Data Visualization, Brand Identity, Interactive WebGL, and 3D Motion."
     />
+    <link rel="canonical" href="https://therocketdesign.com/" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="preload" as="image" href="/assets/logo.png" />
+    <meta property="og:title" content="The Rocket Design — 60fps Showreel &amp; Multidisciplinary Studio" />
+    <meta
+      property="og:description"
+      content="Interactive 60fps Remotion Showreel Studio and selected works across Data, Brand, Interactive WebGL, and 3D Motion."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://therocketdesign.com/" />
+    <meta property="og:image" content="/assets/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://therocketdesign.com/#identity",
+            "name": "The Rocket Design",
+            "url": "https://therocketdesign.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://therocketdesign.com/assets/logo.png",
+              "width": 512,
+              "height": 512
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "ID",
+              "addressRegion": "Indonesia (Remote-Ready)"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "telephone": "+62-822-5970-9316",
+              "email": "hello@therocketdesign.com",
+              "availableLanguage": ["Indonesian", "English"]
+            },
+            "sameAs": ["https://therocketdesign.com"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://therocketdesign.com/#website",
+            "url": "https://therocketdesign.com",
+            "name": "The Rocket Design — Showreel Studio",
+            "publisher": {
+              "@id": "https://therocketdesign.com/#identity"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://therocketdesign.com/#studio-pillars",
+            "name": "Decode, Shape, Build & Amplify — Multidisciplinary Digital Studio",
+            "provider": {
+              "@id": "https://therocketdesign.com/#identity"
+            },
+            "serviceType": [
+              "Data Visualization & Spatial BI",
+              "Brand Identity, Pitch Deck & Company Profile",
+              "Interactive Web & WebGL Engineering",
+              "3D Motion & Character Rig Reels"
+            ],
+            "areaServed": "ID"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://therocketdesign.com/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Showreel Studio",
+                "item": "https://therocketdesign.com/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
