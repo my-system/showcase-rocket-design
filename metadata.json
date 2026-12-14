@@ -1,0 +1,6 @@
+{
+  "name": "The Rocket Design — Showreel Studio",
+  "description": "Interactive 60fps Remotion animation showcase for The Rocket Design flagship showreel and motion highlight reel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

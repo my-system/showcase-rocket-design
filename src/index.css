@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f4f3ef;
+  --color-paper-card: #ffffff;
+  --color-paper-elevated: #ecebe5;
+  --color-line: #dedcd4;
+  --color-line-strong: #b4b1a6;
+  --color-ink: #141416;
+  --color-ink-secondary: #484b54;
+  --color-ink-muted: #666973;
+
+  --color-obsidian: #121218;
+  --color-obsidian-surface: #1a1a24;
+  --color-obsidian-line: #2e2e40;
+  --color-obsidian-ink: #f7f7fa;
+
+  --color-violet: #6014c4;
+  --color-violet-hover: #4c0fa0;
+  --color-violet-soft: #f1e9fc;
+  --color-lime: #88c818;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom precision timeline scrubber */
+input[type="range"].studio-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #6014c4;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 20, 22, 0.35);
+  margin-top: -5px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-scrubber:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].studio-scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #6014c4;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 20, 22, 0.35);
+}
